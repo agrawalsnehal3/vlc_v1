@@ -1,0 +1,62 @@
+/*****************************************************************************
+ * Copyright (C) 2020 VLC authors and VideoLAN
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * ( at your option ) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston MA 02110-1301, USA.
+ *****************************************************************************/
+
+import QtQuick
+import QtQuick.Layouts
+
+import VLC.Widgets as Widgets
+import VLC.Style
+
+ButtonExt {
+    id: control
+
+    //Signals
+
+    signal animate()
+
+    extBackgroundAnimation: blinkAnimation.running
+
+    onAnimate: blinkAnimation.start()
+
+    Theme.colorSet: Theme.ButtonStandard
+
+    Theme.focused: control.visualFocus
+    Theme.hovered: control.hovered
+    Theme.enabled: control.enabled
+    Theme.pressed: control.down
+
+    SequentialAnimation {
+        id: blinkAnimation
+        loops: 2
+
+        ColorAnimation {
+            target: control.background
+            property: "backgroundColor"
+            from: control.Theme.bg.primary
+            to: control.Theme.accent
+            duration: VLCStyle.duration_long
+        }
+        ColorAnimation {
+            target: control.background
+            property: "backgroundColor"
+            from: control.Theme.accent
+            to: control.Theme.bg.primary
+            duration: VLCStyle.duration_long
+        }
+    }
+}
